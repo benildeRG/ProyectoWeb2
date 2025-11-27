@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Hola, <%= usuario.nombre %> 👋</h1>
+
+    <a class="link" href="/logout">Cerrar sesión</a>
+
+    <h2>Agregar nuevo elemento</h2>
+    <form action="/lista/agregar" method="POST">
+        <input type="text" name="titulo" placeholder="Título" required>
+        <input type="text" name="descripcion" placeholder="Descripción" required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Mis registros</h2>
+
+    <ul class="lista">
+        <% registros.forEach(r => { %>
+            <li>
+                <form action="/lista/editar/<%= r.id %>" method="POST" class="inline">
+                    <input type="text" name="titulo" value="<%= r.titulo %>" required>
+                    <input type="text" name="descripcion" value="<%= r.descripcion %>" required>
+                    <button type="submit">Editar</button>
+                </form>
+
+                <form action="/lista/eliminar/<%= r.id %>" method="POST" class="inline">
+                    <button type="submit" class="delete">Eliminar</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+</div>
+
+</body>
+</html>
